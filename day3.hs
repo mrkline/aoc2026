@@ -66,7 +66,7 @@ isSlantedSide f a@(y1, x1) b@(y2, x2)
     | otherwise = S.member (rotate a) f && S.member (rotate b) f where
         dx = x2 - x1
         dy = y2 - y1
-        -- The given coordinate + (dy, dx), but rotated 90 degrees clockwise
+        -- The given coordinate + ((dy, dx) rotated 90 degrees clockwise)
         rotate (i, q) = (i + dx, q - dy)
 
 isSlantedSide' :: Forest -> (Int, Int) -> (Int, Int) -> Int
