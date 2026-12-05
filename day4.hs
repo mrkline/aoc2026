@@ -1,4 +1,5 @@
 import Control.Applicative
+import Control.Monad
 import Data.ByteString qualified as BS
 import Data.Text qualified as T
 import Data.Text.Encoding (decodeUtf8)
@@ -22,10 +23,7 @@ set i x c = case c V.!? i of
     _ -> Nothing
 
 setAll :: [(Int, Char)] -> Code -> Maybe Code
-setAll [] c = Just c
-setAll ((i, x) : rest) c = do
-    next <- set (i `mod` V.length c) x c
-    setAll rest next
+setAll toSet ic = foldM (\c (i, x) -> set (i `mod` V.length c) x c) ic toSet
 
 build :: String -> Maybe Code
 build bar = let
