@@ -11,7 +11,9 @@ in unstable.mkShell {
     (hs.ghcWithPackages (p: with p; [
       bytestring
       containers
+      linear
       text
+      transformers
       unordered-containers
       vector
     ]))
